@@ -1,0 +1,1084 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    background-color: #f0f0f0;
+    color: #333333;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Mobile Container */
+.mobile-container {
+    width: 360px;
+    height: 640px;
+    background-color: #FFF8E7;
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    margin: 20px auto;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Bar */
+.header {
+    height: 60px;
+    background: linear-gradient(135deg, #C73E1D, #A0300F);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.header-icon {
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+.app-title {
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    flex-grow: 1;
+}
+
+.notification-badge {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #FF4D4D;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* Screen Title */
+.screen-title {
+    padding: 16px;
+    text-align: center;
+    position: relative;
+}
+
+.screen-title h1 {
+    color: #C73E1D;
+    font-size: 24px;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.screen-title h1::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 10%;
+    width: 80%;
+    height: 2px;
+    background-color: #D4AF37;
+}
+
+.om-symbol {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    transform: translateY(-50%);
+    color: #D4AF37;
+    font-size: 24px;
+    opacity: 0.7;
+}
+
+/* Search Bar */
+.search-container {
+    padding: 0 16px 16px;
+}
+
+.search-bar {
+    background-color: white;
+    border-radius: 24px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.search-bar i {
+    color: #888;
+    margin-right: 12px;
+}
+
+.search-bar input {
+    border: none;
+    background: transparent;
+    outline: none;
+    flex-grow: 1;
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    color: #333;
+    font-size: 14px;
+}
+
+.search-bar input::placeholder {
+    color: #aaa;
+}
+
+/* Tabs */
+.time-tabs, .category-tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 0 16px 16px;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.time-tabs::-webkit-scrollbar, .category-tabs::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+
+.time-tab, .category-tab {
+    background-color: white;
+    border-radius: 20px;
+    padding: 8px 16px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    margin-right: 10px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.time-tab.active, .category-tab.active {
+    background-color: #C73E1D;
+    color: white;
+    border-color: #C73E1D;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, rgba(199, 62, 29, 0.9), rgba(160, 48, 15, 0.9));
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.daily-thought {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 2px solid #D4AF37;
+    position: relative;
+    z-index: 2;
+}
+
+.thought-title {
+    color: #C73E1D;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.thought-text {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.share-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    color: #D4AF37;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.diya {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    color: #FFD700;
+    font-size: 24px;
+    animation: flicker 2s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(0.95); }
+}
+
+/* Navigation Grid */
+.nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.nav-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    text-decoration: none;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.nav-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.nav-icon {
+    font-size: 28px;
+    color: #C73E1D;
+    margin-bottom: 8px;
+}
+
+.nav-label {
+    font-size: 14px;
+    color: #333;
+    text-align: center;
+}
+
+/* Cards */
+.prayer-card, .bhajan-card, .aarti-card, .festival-card, .temple-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.prayer-card:hover, .bhajan-card:hover, .aarti-card:hover, .festival-card:hover, .temple-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.prayer-icon, .bhajan-image, .aarti-image, .temple-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    margin-right: 16px;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prayer-icon i, .bhajan-image img, .aarti-image img, .temple-image img {
+    font-size: 24px;
+    color: #C73E1D;
+}
+
+.bhajan-image img, .aarti-image img, .temple-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prayer-content, .bhajan-content, .aarti-content, .temple-content {
+    flex-grow: 1;
+}
+
+.prayer-name, .bhajan-name, .aarti-name, .temple-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.prayer-time, .bhajan-artist, .aarti-deity, .temple-location {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.prayer-time i, .bhajan-duration i, .aarti-duration i, .temple-location i {
+    margin-right: 4px;
+    font-size: 10px;
+}
+
+.prayer-text, .bhajan-duration, .aarti-duration {
+    color: #C73E1D;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.prayer-actions, .bhajan-actions, .aarti-actions, .temple-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 12px;
+}
+
+.play-btn {
+    width: 40px;
+    height: 40px;
+    background-color: #C73E1D;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(199, 62, 29, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.play-btn:hover {
+    background-color: #A0300F;
+    transform: scale(1.05);
+}
+
+.more-btn {
+    color: #888;
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.more-btn:hover {
+    color: #333;
+}
+
+/* Festival Card */
+.festival-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.festival-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.festival-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background-color: #D4AF37;
+}
+
+.festival-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.festival-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 18px;
+}
+
+.festival-date {
+    background-color: rgba(199, 62, 29, 0.1);
+    color: #C73E1D;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.festival-date i {
+    margin-right: 4px;
+    font-size: 10px;
+}
+
+.festival-description {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.festival-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.festival-type {
+    display: flex;
+    align-items: center;
+    color: #888;
+    font-size: 12px;
+}
+
+.festival-type i {
+    margin-right: 4px;
+    color: #D4AF37;
+}
+
+.festival-actions {
+    display: flex;
+}
+
+.festival-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(199, 62, 29, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #C73E1D;
+    margin-left: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.festival-action:hover {
+    background-color: rgba(199, 62, 29, 0.2);
+    transform: scale(1.1);
+}
+
+/* Temple Grid */
+.temple-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 16px;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-bottom: 80px; /* Space for FAB and bottom nav */
+}
+
+.temple-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.temple-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.temple-image {
+    width: 100%;
+    height: 140px;
+    position: relative;
+    overflow: hidden;
+}
+
+.temple-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.temple-card:hover .temple-image img {
+    transform: scale(1.05);
+}
+
+.temple-info {
+    padding: 12px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.temple-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.temple-location {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+.temple-location i {
+    margin-right: 4px;
+    font-size: 10px;
+    color: #D4AF37;
+}
+
+.temple-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+}
+
+.temple-action {
+    display: flex;
+    align-items: center;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.temple-action:hover {
+    color: #C73E1D;
+}
+
+.temple-action i {
+    margin-right: 4px;
+    font-size: 14px;
+}
+
+/* Profile Header */
+.profile-header {
+    background: linear-gradient(135deg, rgba(199, 62, 29, 0.9), rgba(160, 48, 15, 0.9));
+    padding: 24px 16px;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: white;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 4px solid rgba(255, 255, 255, 0.3);
+}
+
+.profile-avatar i {
+    font-size: 48px;
+    color: #C73E1D;
+}
+
+.profile-name {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.profile-email {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-bottom: 16px;
+}
+
+.profile-badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-badge i {
+    margin-right: 4px;
+}
+
+/* Stats Section */
+.stats-section {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px 16px;
+    background-color: white;
+    margin: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #C73E1D;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Spiritual Journey Section */
+.journey-section {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 0 16px 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.journey-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.journey-title {
+    font-weight: 700;
+    color: #333;
+    font-size: 18px;
+}
+
+.journey-date {
+    color: #888;
+    font-size: 12px;
+}
+
+.journey-progress {
+    height: 8px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.journey-bar {
+    height: 100%;
+    width: 65%;
+    background-color: #C73E1D;
+    border-radius: 4px;
+}
+
+.journey-text {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Menu Section */
+.menu-section {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 0 16px 20px;
+}
+
+.menu-card {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 16px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s ease;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background-color: rgba(199, 62, 29, 0.05);
+}
+
+.menu-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(199, 62, 29, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.menu-icon i {
+    font-size: 18px;
+    color: #C73E1D;
+}
+
+.menu-content {
+    flex-grow: 1;
+}
+
+.menu-title {
+    font-weight: 600;
+    color: #333;
+    font-size: 16px;
+}
+
+.menu-arrow {
+    color: #888;
+    font-size: 16px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    height: 60px;
+    background-color: white;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-item.active {
+    color: #D4AF37;
+}
+
+.nav-item i {
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.nav-item span {
+    font-size: 10px;
+}
+
+/* Floating Action Button */
+.fab {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #C73E1D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    box-shadow: 0 4px 12px rgba(199, 62, 29, 0.4);
+    z-index: 20;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(199, 62, 29, 0.6);
+}
+
+/* Splash Screen Styles */
+.splash-container {
+    background: linear-gradient(135deg, #C73E1D, #D4AF37);
+    justify-content: center;
+    align-items: center;
+}
+
+.mandala-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="rgba(255,255,255,0.05)" d="M50,0 L60,40 L100,50 L60,60 L50,100 L40,60 L0,50 L40,40 Z" /></svg>');
+    background-repeat: repeat;
+    background-size: 100px 100px;
+    opacity: 0.7;
+    z-index: 1;
+}
+
+.temple-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 180"><path fill="rgba(0,0,0,0.1)" d="M0,180 L0,120 L60,120 L60,80 L100,80 L100,40 L140,40 L140,0 L180,0 L180,40 L220,40 L220,80 L260,80 L260,120 L300,120 L300,80 L340,80 L340,40 L380,40 L380,0 L420,0 L420,40 L460,40 L460,80 L500,80 L500,120 L540,120 L540,80 L580,80 L580,40 L620,40 L620,0 L660,0 L660,40 L700,40 L700,80 L740,80 L740,120 L780,120 L780,80 L820,80 L820,40 L860,40 L860,0 L900,0 L900,40 L940,40 L940,80 L980,80 L980,120 L1020,120 L1020,80 L1060,80 L1060,40 L1100,40 L1100,0 L1140,0 L1140,40 L1180,40 L1180,80 L1200,80 L1200,180 Z" /></svg>');
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: cover;
+    z-index: 2;
+}
+
+.logo-container {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.logo {
+    width: 140px;
+    height: 140px;
+    background-color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.lotus {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lotus-petals {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+
+.petal {
+    position: absolute;
+    width: 40px;
+    height: 80px;
+    background-color: #C73E1D;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-20px); }
+.petal:nth-child(2) { transform: rotate(45deg) translateY(-20px); }
+.petal:nth-child(3) { transform: rotate(90deg) translateY(-20px); }
+.petal:nth-child(4) { transform: rotate(135deg) translateY(-20px); }
+.petal:nth-child(5) { transform: rotate(180deg) translateY(-20px); }
+.petal:nth-child(6) { transform: rotate(225deg) translateY(-20px); }
+.petal:nth-child(7) { transform: rotate(270deg) translateY(-20px); }
+.petal:nth-child(8) { transform: rotate(315deg) translateY(-20px); }
+
+.om-symbol {
+    position: relative;
+    z-index: 2;
+    font-size: 48px;
+    color: #D4AF37;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.app-name {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    letter-spacing: 1px;
+}
+
+.tagline {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    max-width: 80%;
+    line-height: 1.4;
+    margin-bottom: 40px;
+}
+
+.loading-container {
+    position: absolute;
+    bottom: 60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 10;
+}
+
+.diya {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    margin-bottom: 12px;
+}
+
+.diya-base {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 15px;
+    background-color: #D4AF37;
+    border-radius: 5px;
+}
+
+.diya-flame {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 30px;
+    background-color: #FFD700;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 1.5s infinite alternate;
+}
+
+@keyframes flicker {
+    0%, 100% { 
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+    50% { 
+        transform: translateX(-50%) scale(0.95);
+        opacity: 0.8;
+    }
+}
+
+.loading-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+}
+
+.version-info {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    z-index: 10;
+}
+
+.continue-btn {
+    position: absolute;
+    bottom: 80px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #C73E1D;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background-color: #A0300F;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(199, 62, 29, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #C73E1D;
+    border: 2px solid #C73E1D;
+}
+
+.btn-secondary:hover {
+    background-color: rgba(199, 62, 29, 0.1);
+}
+
+/* Responsive Styles */
+@media (max-width: 400px) {
+    .mobile-container {
+        width: 100%;
+        height: 100vh;
+        border-radius: 0;
+        margin: 0;
+    }
+    
+    .nav-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .temple-grid {
+        grid-template-columns: 1fr;
+    }
+}
